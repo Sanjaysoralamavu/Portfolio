@@ -3,7 +3,7 @@
 export const roles = [
   {
     org: "Social Embeddedness, Arizona State University",
-    role: "Data Input Specialist",
+    role: "Data Engineering & Analytics Specialist",
     period: "May 2026 - Present",
     location: "Tempe, Arizona",
     logo: "/asu-social-embeddedness.png",
