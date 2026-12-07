@@ -1,3 +1,5 @@
+import { projects as caseStudies } from "@/lib/data";
+
 export type ResumeSection =
   | "Profile"
   | "Experience"
@@ -27,6 +29,20 @@ type ExperienceEntry = {
   keywords: string[];
   highlights: string[];
 };
+
+const caseStudyProjects = caseStudies.map((p) => {
+  const metrics = ("metrics" in p && p.metrics ? p.metrics : [])
+    .map((m) => `${m.value} ${m.label}`)
+    .join(", ");
+
+  return {
+    name: p.title,
+    stack: p.skills.join(", "),
+    details: [p.lead, p.deliverables, metrics && `${metrics}.`]
+      .filter(Boolean)
+      .join(" "),
+  };
+});
 
 export const resumeProfile = {
   name: "Sanjay Soralamavu Dev",
@@ -175,6 +191,7 @@ export const resumeProfile = {
     "RAG",
   ],
   projects: [
+    ...caseStudyProjects,
     {
       name: "QEI Observability & Analytics Platform",
       stack: "Python, SQL, React",
@@ -990,10 +1007,41 @@ const searchExpansions: Record<string, string[]> = {
   automation: ["automated", "automation", "power automate", "workflow"],
   dashboard: ["dashboard", "tableau", "power bi", "kpi", "visualization"],
   dashboards: ["dashboard", "tableau", "power bi", "kpi", "visualization"],
+  drift: ["drift", "adwin", "ddm", "sentinelflow", "fraud", "concept drift"],
   engineering: ["etl", "pipeline", "data model", "backend", "sql"],
+  fraud: ["fraud", "sentinelflow", "drift", "transaction", "cnp"],
   leadership: ["leadership", "executive", "stakeholder", "training"],
-  machine: ["machine learning", "model", "training", "ball-tracking"],
-  ml: ["machine learning", "model", "training", "ball-tracking"],
+  machine: [
+    "machine learning",
+    "model",
+    "training",
+    "ball-tracking",
+    "sentinelflow",
+    "drift",
+  ],
+  ml: [
+    "machine learning",
+    "model",
+    "training",
+    "ball-tracking",
+    "sentinelflow",
+    "drift",
+  ],
+  sentinelflow: ["sentinelflow", "fraud", "drift", "adwin", "ddm"],
+  adwin: ["adwin", "drift", "sentinelflow"],
+  retrain: ["retrain", "adaptive", "drift", "adwin", "recovery"],
+  adaptive: ["adaptive", "drift", "retrain", "river"],
+  foresight: [
+    "foresight",
+    "toolkit",
+    "riipen",
+    "global futures",
+    "workshop",
+  ],
+  toolkit: ["toolkit", "foresight", "riipen", "canva"],
+  collaboratory: ["collaboratory", "etl", "tableau", "social embeddedness"],
+  vision: ["computer vision", "ball-tracking", "opencv", "video"],
+  tracking: ["ball-tracking", "computer vision", "video", "smartphone"],
   pipeline: ["pipeline", "etl", "backend"],
   pipelines: ["pipeline", "etl", "backend"],
   reporting: ["reporting", "report", "dashboard", "tableau", "power bi", "kpi"],
@@ -1301,7 +1349,6 @@ export function answerResumeQuestion(
   if (
     containsAny(query, [
       "skill",
-      "tool",
       "technology",
       "tech stack",
       "programming",
@@ -1309,7 +1356,8 @@ export function answerResumeQuestion(
       "good at",
       "expertise",
       "capabilities",
-    ])
+    ]) ||
+    query.split(" ").some((term) => term === "tool" || term === "tools")
   ) {
     return {
       answer:
